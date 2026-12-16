@@ -32,7 +32,7 @@ inputs:
     description: "Slug of the release App (e.g. `fluence-release-bot`), as output by `release-app-token`. The bot user name is computed as `${app-slug}[bot]`."
     required: true
   github-token:
-    description: "GITHUB_TOKEN, used to query `gh pr view` for the merge-commit author-fallback path. Passing the App token also works but is not required."
+    description: "Token used to query `gh pr view` for the merge-commit author-fallback path. It needs pull-requests read: pass the release App token (the caller's GITHUB_TOKEN usually lacks it)."
     required: true
 
 outputs:

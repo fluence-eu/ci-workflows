@@ -49,7 +49,7 @@ jobs:
         uses: fluence-eu/ci-workflows/actions/verify-release-author@v7
         with:
           app-slug: ${{ steps.app-token.outputs.app-slug }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
 
       # Checks out the pushed commit's ref — the consumer triggers this
       # on push to its working branch, which is also where
